@@ -1,0 +1,52 @@
+[
+  {
+    "year": 1500,
+    "name": "Renaissance Start",
+    "lng": 11.255, "lat": 43.769,
+    "category": "politics",
+    "description": "The start of the Renaissance age.",
+    "image": "https://placehold.co/200x100?text=Renaissance+1500"
+  },
+  {
+    "year": 1776,
+    "name": "Declaration of Independence",
+    "lng": -75.15, "lat": 39.94,
+    "category": "politics",
+    "description": "Thirteen colonies severed their political connections to Great Britain."
+  },
+  {
+    "year": 1805,
+    "name": "Battle of Trafalgar",
+    "lng": -6.12, "lat": 36.18,
+    "category": "conflict",
+    "description": "Major naval engagement during the Napoleonic Wars."
+  },
+  {
+    "year": 1945,
+    "name": "End of WWII",
+    "lng": 13.4, "lat": 52.52,
+    "category": "politics",
+    "description": "The signing of the surrender in Berlin.",
+    "image": "https://placehold.co/200x100?text=Berlin+1945"
+  },
+  { "year": 1450, "name": "Gutenberg Press", "lng": 8.27, "lat": 49.99, "category": "technology", "description": "Johannes Gutenberg invents the movable type printing press.", "image": "https://placehold.co/200x100?text=Printing+Press" },
+  { "year": 1492, "name": "Columbus Reaches Americas", "lng": -74.0, "lat": 23.0, "category": "discovery", "description": "The first voyage of Christopher Columbus arrives in the Bahamas.", "image": "https://placehold.co/200x100?text=Discovery" },
+  { "year": 1506, "name": "St. Peter's Basilica", "lng": 12.45, "lat": 41.90, "category": "construction", "description": "Construction begins on the iconic Renaissance church in Vatican City.", "image": "https://placehold.co/200x100?text=Vatican" },
+  { "year": 1517, "name": "95 Theses", "lng": 12.64, "lat": 51.86, "category": "religion", "description": "Martin Luther posts his theses, sparking the Protestant Reformation.", "image": "https://placehold.co/200x100?text=Reformation" },
+  { "year": 1521, "name": "Fall of Tenochtitlan", "lng": -99.13, "lat": 19.43, "category": "conflict", "description": "The Aztec capital falls to Spanish forces led by Hernán Cortés.", "image": "https://placehold.co/200x100?text=Aztec+Fall" },
+  { "year": 1543, "name": "Copernican Revolution", "lng": 18.06, "lat": 54.35, "category": "technology", "description": "Nicolaus Copernicus publishes the heliocentric theory of the universe.", "image": "https://placehold.co/200x100?text=Astronomy" },
+  { "year": 1588, "name": "Spanish Armada", "lng": -4.0, "lat": 50.0, "category": "conflict", "description": "The Great Naval battle between Spain and England.", "image": "https://placehold.co/200x100?text=Armada" },
+  { "year": 1600, "name": "East India Company", "lng": -0.12, "lat": 51.50, "category": "politics", "description": "Royal Charter granted to the East India Company for Asian trade.", "image": "https://placehold.co/200x100?text=EIC+Founded" },
+  { "year": 1632, "name": "Taj Mahal Construction", "lng": 78.04, "lat": 27.17, "category": "construction", "description": "Emperor Shah Jahan begins the great tomb for his wife.", "image": "https://placehold.co/200x100?text=Taj+Mahal" },
+  { "year": 1687, "name": "Newton's Principia", "lng": 0.12, "lat": 52.20, "category": "technology", "description": "Isaac Newton publishes the laws of motion and universal gravitation.", "image": "https://placehold.co/200x100?text=Newton" },
+  { "year": 1755, "name": "Lisbon Earthquake", "lng": -9.13, "lat": 38.72, "category": "volcano", "description": "A massive earthquake and tsunami nearly destroy Lisbon.", "image": "https://placehold.co/200x100?text=Lisbon" },
+  { "year": 1776, "name": "US Independence", "lng": -75.16, "lat": 39.95, "category": "politics", "description": "Adoption of the Declaration of Independence in Philadelphia.", "image": "https://placehold.co/200x100?text=1776" },
+  { "year": 1789, "name": "French Revolution", "lng": 2.35, "lat": 48.85, "category": "politics", "description": "The storming of the Bastille begins a period of radical change.", "image": "https://placehold.co/200x100?text=Revolution" },
+  { "year": 1815, "name": "Mount Tambora Eruption", "lng": 118.0, "lat": -8.25, "category": "volcano", "description": "The largest volcanic eruption in recorded history occurs in Indonesia.", "image": "https://placehold.co/200x100?text=Tambora" },
+  { "year": 1859, "name": "Origin of Species", "lng": 0.05, "lat": 51.33, "category": "culture", "description": "Charles Darwin publishes his theory of evolution.", "image": "https://placehold.co/200x100?text=Darwin" },
+  { "year": 1889, "name": "Eiffel Tower Completion", "lng": 2.29, "lat": 48.85, "category": "construction", "description": "The tower opens as the entrance arch for the 1889 World's Fair.", "image": "https://placehold.co/200x100?text=Eiffel" },
+  { "year": 1903, "name": "First Flight", "lng": -75.66, "lat": 36.01, "category": "technology", "description": "The Wright brothers achieve the first powered, sustained flight.", "image": "https://placehold.co/200x100?text=Wright+Bros" },
+  { "year": 1945, "name": "Atomic Bombings", "lng": 132.45, "lat": 34.38, "category": "conflict", "description": "The first use of nuclear weapons in warfare at Hiroshima.", "image": "https://placehold.co/200x100?text=Hiroshima" },
+  { "year": 1969, "name": "Moon Landing", "lng": -80.60, "lat": 28.39, "category": "discovery", "description": "Apollo 11 mission lands the first humans on the Moon.", "image": "https://placehold.co/200x100?text=Moon" },
+  { "year": 1989, "name": "Berlin Wall Falls", "lng": 13.40, "lat": 52.51, "category": "politics", "description": "The fall of the wall signals the end of the Cold War.", "image": "https://placehold.co/200x100?text=Berlin+Wall" }
+]
