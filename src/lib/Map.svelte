@@ -4,7 +4,8 @@
 
     let {
         activeEvents = [],
-        activeMode = 'events',
+        activeMode = 'none',
+        showEvents = true,
         politicMapLayers = []
     } = $props();
     let map;
@@ -56,7 +57,6 @@
     $effect(() => {
         const activeModeRender = activeMode;
         if (map && map.isStyleLoaded()) {
-            const isEvents = activeModeRender === 'events';
             const isPolitical = activeModeRender === 'political';
             const isDensity = activeModeRender === 'density';
 
@@ -68,9 +68,13 @@
                 }
             });
 
-            if (map.getLayer('clusters')) map.setLayoutProperty('clusters', 'visibility', isEvents ? 'visible' : 'none');
-            if (map.getLayer('cluster-count')) map.setLayoutProperty('cluster-count', 'visibility', isEvents ? 'visible' : 'none');
-            if (map.getLayer('history-icons')) map.setLayoutProperty('history-icons', 'visibility', isEvents ? 'visible' : 'none');
+            // Handle Event Visibility (Icons & Clusters)
+            const eventLayers = ['clusters', 'cluster-count', 'history-icons'];
+            eventLayers.forEach(id => {
+                if (map.getLayer(id)) {
+                    map.setLayoutProperty(id, 'visibility', showEvents ? 'visible' : 'none');
+                }
+            });
 
             if (map.getLayer('political-fill')) map.setLayoutProperty('political-fill', 'visibility', isPolitical ? 'visible' : 'none');
             if (map.getLayer('custom-country-labels')) {
@@ -128,6 +132,68 @@
                     map.addImage(name, image.data);
                 }
 
+                // Add political border layer fill
+                map.addLayer({
+                    id: 'political-fill',
+                    type: 'fill',
+                    source: 'political-source',
+                    layout: { 'visibility': 'none' },
+                    paint: {
+                        'fill-color': ['get', 'gwcolor'],
+                        'fill-opacity': 0.6,
+                        'fill-outline-color': '#ffffff'
+                    }
+                });
+
+                map.addLayer({
+                    id: 'custom-country-labels',
+                    type: 'symbol',
+                    source: 'political-source',
+                    layout: {
+                        'visibility': 'none',
+                        'text-field': ['get', 'cntry_name'],
+                        'text-font': ['Noto Sans Regular'],
+                        'text-transform': 'uppercase',
+                        'text-size': [
+                            'interpolate', ['linear'], ['zoom'],
+                            2, ['case', ['==', ['get', 'cntry_rank'], 1], 10, 0], // Rank 1 shows at size 10, others 0
+                            4, ['case', ['<=', ['get', 'cntry_rank'], 2], 12, 0], // Rank 1 & 2 show, Rank 3 is 0
+                            5, 14 // All ranks show at size 14
+                        ],
+                        'text-max-width': 8,
+                        'text-padding': 10, // Prevents labels from overlapping each other
+                        'symbol-avoid-edges': true
+                    },
+                    paint: {
+                        'text-color': '#444',
+                        'text-halo-color': '#ffffff',
+                        'text-halo-width': 1.5
+                    }
+                });
+
+                // ADD DENSITY HEATMAP LAYER (Uses existing history-source)
+                map.addLayer({
+                    id: 'density-heatmap',
+                    type: 'heatmap',
+                    source: 'history-source',
+                    layout: { 'visibility': 'none' },
+                    paint: {
+                        'heatmap-weight': 1,
+                        'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 0, 1, 9, 3],
+                        'heatmap-color': [
+                            'interpolate', ['linear'], ['heatmap-density'],
+                            0, 'rgba(33,102,172,0)',
+                            0.2, 'rgb(103,169,207)',
+                            0.4, 'rgb(209,229,240)',
+                            0.6, 'rgb(253,219,199)',
+                            0.8, 'rgb(239,138,98)',
+                            1, 'rgb(178,24,43)'
+                        ],
+                        'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 0, 2, 9, 20]
+                    }
+                });
+
+                // Layer cluster circle
                 map.addLayer({
                     id: 'clusters',
                     type: 'circle',
@@ -141,7 +207,7 @@
                     }
                 });
 
-                // Layer B: The Cluster Number
+                // Layer Cluster Number
                 map.addLayer({
                     id: 'cluster-count',
                     type: 'symbol',
@@ -171,63 +237,6 @@
                         'text-field': ['step', ['zoom'], '', 8, ['get', 'name']], // Show name at higher zoom
                         'text-offset': [0, 1.5],
                         'text-anchor': 'top'
-                    }
-                });
-
-                map.addLayer({
-                    id: 'political-fill',
-                    type: 'fill',
-                    source: 'political-source',
-                    layout: { 'visibility': 'none' },
-                    paint: {
-                        'fill-color': ['get', 'gwcolor'],
-                        'fill-opacity': 0.6,
-                        'fill-outline-color': '#ffffff'
-                    }
-                });
-
-                map.addLayer({
-                    id: 'custom-country-labels',
-                    type: 'symbol',
-                    source: 'political-source',
-                    layout: {
-                        'visibility': 'none',
-                        'text-field': ['get', 'cntry_name'],
-                        'text-font': ['Noto Sans Regular'],
-                        'text-transform': 'uppercase',
-                        'text-size': [
-                            'interpolate', ['linear'], ['zoom'],
-                            2, 10,
-                            6, 16
-                        ],
-                        'text-max-width': 8
-                    },
-                    paint: {
-                        'text-color': '#555555',
-                        'text-halo-color': '#ffffff',
-                        'text-halo-width': 1.5
-                    }
-                });
-
-                // 2. ADD DENSITY HEATMAP LAYER (Uses existing history-source)
-                map.addLayer({
-                    id: 'density-heatmap',
-                    type: 'heatmap',
-                    source: 'history-source',
-                    layout: { 'visibility': 'none' },
-                    paint: {
-                        'heatmap-weight': 1,
-                        'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 0, 1, 9, 3],
-                        'heatmap-color': [
-                            'interpolate', ['linear'], ['heatmap-density'],
-                            0, 'rgba(33,102,172,0)',
-                            0.2, 'rgb(103,169,207)',
-                            0.4, 'rgb(209,229,240)',
-                            0.6, 'rgb(253,219,199)',
-                            0.8, 'rgb(239,138,98)',
-                            1, 'rgb(178,24,43)'
-                        ],
-                        'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 0, 2, 9, 20]
                     }
                 });
 

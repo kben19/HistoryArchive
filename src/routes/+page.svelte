@@ -3,12 +3,13 @@
     import {cubicOut, linear} from 'svelte/easing';
     import Map from '$lib/Map.svelte';
     import historyData from '$lib/data.json';
-    import politicalMapData from '$lib/political_map.json';
+    import politicalMapData from '$lib/political_map_high_def.json';
 
     // 1. Reactive State
     let currentYear = $state(1885);
     let isPlaying = $state(false);
-    let activeMode = $state('events');
+    let showEvents = $state(true); // Toggleable
+    let activeMode = $state('none'); // 'none', 'political', 'density' (Exclusive)
     let timer;
 
     // 2. Category State (Using an array for easier Svelte 5 reactivity)
@@ -57,13 +58,26 @@
 
 <main>
     <div class="map-container">
-        <Map {activeEvents} {activeMode} {politicMapLayers} />
+        <Map {activeEvents} {activeMode} {showEvents} {politicMapLayers} />
     </div>
 
-    <div class="mode-selector">
-        <button class:active={activeMode === 'events'} onclick={() => activeMode = 'events'}>Events</button>
-        <button class:active={activeMode === 'political'} onclick={() => activeMode = 'political'}>Political</button>
-        <button class:active={activeMode === 'density'} onclick={() => activeMode = 'density'}>Density</button>
+    <div class="layer-controls">
+        <div class="control-group">
+            <div>Overlays</div>
+            <button
+                    class:active={showEvents}
+                    onclick={() => showEvents = !showEvents}
+            >
+                {showEvents ? '✅' : '⬜'} Show Events
+            </button>
+        </div>
+
+        <div class="control-group">
+            <div>Map Mode</div>
+            <button class:active={activeMode === 'none'} onclick={() => activeMode = 'none'}>Standard</button>
+            <button class:active={activeMode === 'political'} onclick={() => activeMode = 'political'}>Political</button>
+            <button class:active={activeMode === 'density'} onclick={() => activeMode = 'density'}>Population</button>
+        </div>
     </div>
 
     <div class="filter-panel">
@@ -177,28 +191,24 @@
         background-color: #eee; /* Temporary color to see if the div exists */
     }
 
-    .mode-selector {
+    .layer-controls {
         position: absolute;
         top: 2rem;
-        right: 20rem; /* Adjust so it doesn't overlap the year badge */
+        right: 2rem;
         z-index: 50;
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
         display: flex;
-        gap: 10px;
-        background: white;
-        padding: 10px;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        flex-direction: column;
+        gap: 1.5rem;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
     }
-    .mode-selector button {
-        padding: 5px 15px;
-        border-radius: 4px;
-        border: 1px solid #ccc;
-        background: white;
-        cursor: pointer;
+    .control-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .control-group label { font-weight: bold; font-size: 0.8rem; text-transform: uppercase; color: #666; }
+
+    button {
+        padding: 8px; border: 1px solid #ccc; background: white; cursor: pointer; border-radius: 4px;
     }
-    .mode-selector button.active {
-        background: #000;
-        color: #fff;
-        border-color: #000;
-    }
+    button.active { background: #ff3e00; color: white; border-color: #ff3e00; }
 </style>

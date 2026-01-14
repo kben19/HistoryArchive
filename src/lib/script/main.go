@@ -43,7 +43,7 @@ func generateColor(code interface{}) string {
 
 func main() {
 	// 1. Load the file
-	inputFile := "political_map.json"
+	inputFile := "map.json"
 	outputFile := "political_map_updated.json"
 
 	jsonFile, err := os.Open(inputFile)
@@ -68,6 +68,19 @@ func main() {
 	for i := range geojson.Features {
 		props := geojson.Features[i].Properties
 
+		// Look for end year and update it into 2026
+		if endYear, ok := props["gweyear"]; ok && endYear == float64(2019) {
+			props["gweyear"] = float64(2026)
+		}
+
+		// Add country rank based on area size
+		rank := 3
+		areaVal, ok := props["area"].(float64)
+		if ok {
+			rank = getRank(areaVal)
+		}
+		props["cntry_rank"] = rank
+
 		// Look for gwcode in properties
 		if gwcode, ok := props["gwcode"]; ok {
 			props["gwcolor"] = generateColor(gwcode)
@@ -86,4 +99,13 @@ func main() {
 	}
 
 	fmt.Println("Success! Updated file saved as political_map_updated.json")
+}
+
+func getRank(area float64) int {
+	if area > 500000 {
+		return 1
+	} else if area > 50000 {
+		return 2
+	}
+	return 3
 }
